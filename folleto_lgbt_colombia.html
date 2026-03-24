@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Ética y el Desarrollo: El Impacto de la Comunidad LGBT en Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rainbow-red: #E63946;
+    --rainbow-orange: #F4A261;
+    --rainbow-yellow: #E9C46A;
+    --rainbow-green: #2A9D8F;
+    --rainbow-blue: #457B9D;
+    --rainbow-violet: #6B3FA0;
+    --cream: #FAF8F3;
+    --dark: #1A1A2E;
+    --mid: #2E2E4A;
+    --text: #2D2D2D;
+    --text-light: #5A5A72;
+    --accent: #E63946;
+    --gold: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ====== PORTADA ====== */
+  .cover {
+    position: relative;
+    height: 520px;
+    background: var(--dark);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    page-break-after: always;
+  }
+
+  .cover-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(to right,
+      var(--rainbow-red) 0%,
+      var(--rainbow-orange) 20%,
+      var(--rainbow-yellow) 40%,
+      var(--rainbow-green) 60%,
+      var(--rainbow-blue) 80%,
+      var(--rainbow-violet) 100%);
+  }
+
+  .cover-bg-circles {
+    position: absolute;
+    inset: 0;
+  }
+  .cover-bg-circles::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 60px solid rgba(255,255,255,0.04);
+    top: -150px; right: -100px;
+  }
+  .cover-bg-circles::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.06);
+    bottom: -80px; left: 60px;
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 60px 60px;
+    max-width: 620px;
+  }
+
+  .cover-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rainbow-orange);
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--rainbow-yellow);
+  }
+
+  .cover-subtitle {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .cover-deco {
+    position: absolute;
+    right: 50px;
+    top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cover-deco span {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  /* ====== SECCIÓN GENERAL ====== */
+  .section {
+    padding: 60px 60px;
+    position: relative;
+  }
+
+  .section-alt {
+    background: #F0EDE6;
+  }
+
+  .section-dark {
+    background: var(--mid);
+    color: white;
+  }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rainbow-orange);
+    margin-bottom: 12px;
+  }
+
+  .section-dark .section-label {
+    color: var(--rainbow-yellow);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 32px;
+    color: var(--dark);
+  }
+
+  .section-dark .section-title {
+    color: #fff;
+  }
+
+  /* ====== COSTO DEL PREJUICIO ====== */
+  .turing-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .turing-quote-block {
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+  }
+
+  .turing-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .turing-attr {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .turing-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 20px;
+  }
+
+  .lesson-box {
+    background: var(--dark);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+  }
+
+  .lesson-box strong {
+    color: var(--rainbow-yellow);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .lesson-box p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ====== COSTOS EN CARDS ====== */
+  .cost-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .cost-card {
+    background: white;
+    border-top: 3px solid var(--accent);
+    padding: 28px 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .cost-card:nth-child(2) { border-color: var(--rainbow-green); }
+  .cost-card:nth-child(3) { border-color: var(--rainbow-blue); }
+
+  .cost-icon {
+    font-size: 26px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .cost-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+
+  .cost-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-light);
+  }
+
+  /* ====== BRIGITTE BAPTISTE ====== */
+  .baptiste-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .baptiste-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .baptiste-text p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 14px;
+  }
+
+  .principles-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .principles-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .principle-num {
+    width: 26px;
+    height: 26px;
+    background: var(--rainbow-yellow);
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .principle-content h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--rainbow-yellow);
+    margin-bottom: 4px;
+  }
+
+  .principle-content p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+  }
+
+  /* ====== LÍNEA DE TIEMPO ====== */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom,
+      var(--rainbow-red),
+      var(--rainbow-orange),
+      var(--rainbow-yellow),
+      var(--rainbow-green));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 32px 20px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--dark);
+    border: 3px solid var(--accent);
+    z-index: 1;
+  }
+
+  .timeline-item:nth-child(2)::before { border-color: var(--rainbow-orange); }
+  .timeline-item:nth-child(3)::before { border-color: var(--rainbow-yellow); }
+  .timeline-item:nth-child(4)::before { border-color: var(--rainbow-green); }
+
+  .timeline-year {
+    font-size: 22px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-light);
+  }
+
+  /* ====== MAURICIO TORO ====== */
+  .toro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .contrib-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contrib-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-light);
+  }
+
+  .contrib-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .impact-box {
+    background: var(--dark);
+    color: white;
+    padding: 28px;
+    border-radius: 2px;
+    height: fit-content;
+  }
+
+  .impact-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--rainbow-yellow);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .impact-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ====== DESAFÍOS ====== */
+  .challenges {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .challenge-card {
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .challenge-card:nth-child(2) { border-color: var(--rainbow-orange); }
+  .challenge-card:nth-child(3) { border-color: var(--rainbow-green); }
+
+  .challenge-card h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .challenge-card:nth-child(2) h3 { color: var(--rainbow-orange); }
+  .challenge-card:nth-child(3) h3 { color: var(--rainbow-green); }
+
+  .challenge-card p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-light);
+  }
+
+  /* ====== ARTE Y MEMORIA ====== */
+  .artists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .artist-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 28px;
+    border-radius: 2px;
+  }
+
+  .artist-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .artist-role {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rainbow-orange);
+    margin-bottom: 16px;
+  }
+
+  .artist-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ====== CONCLUSIONES ====== */
+  .conclusions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .conclusion-card {
+    padding: 24px;
+    border-top: 2px solid var(--gold);
+    background: white;
+  }
+
+  .conclusion-card:nth-child(2) { border-color: var(--rainbow-green); }
+  .conclusion-card:nth-child(3) { border-color: var(--rainbow-blue); }
+  .conclusion-card:nth-child(4) { border-color: var(--rainbow-violet); }
+
+  .conclusion-card h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .conclusion-card:nth-child(2) h3 { color: var(--rainbow-green); }
+  .conclusion-card:nth-child(3) h3 { color: var(--rainbow-blue); }
+  .conclusion-card:nth-child(4) h3 { color: var(--rainbow-violet); }
+
+  .conclusion-card p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-light);
+  }
+
+  .final-reflection {
+    background: var(--dark);
+    color: white;
+    padding: 36px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-reflection::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+
+  .final-reflection p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ====== FOOTER ====== */
+  .footer {
+    height: 8px;
+    background: linear-gradient(to right,
+      var(--rainbow-red),
+      var(--rainbow-orange),
+      var(--rainbow-yellow),
+      var(--rainbow-green),
+      var(--rainbow-blue),
+      var(--rainbow-violet));
+  }
+
+  /* ====== DIVIDER ====== */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .section-dark .divider {
+    background: var(--rainbow-yellow);
+  }
+
+  @media print {
+    body { max-width: 100%; }
+    .section { padding: 50px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="cover">
+  <div class="cover-stripe"></div>
+  <div class="cover-bg-circles"></div>
+  <div class="cover-deco">
+    <span style="width:80px;background:rgba(230,57,70,0.5)"></span>
+    <span style="width:60px;background:rgba(244,162,97,0.5)"></span>
+    <span style="width:100px;background:rgba(233,196,106,0.5)"></span>
+    <span style="width:50px;background:rgba(42,157,143,0.5)"></span>
+    <span style="width:90px;background:rgba(69,123,157,0.5)"></span>
+    <span style="width:70px;background:rgba(107,63,160,0.5)"></span>
+  </div>
+  <div class="cover-content">
+    <div class="cover-label">Análisis · Sociedad · Derechos · Colombia</div>
+    <h1 class="cover-title">La Ética y <em>el Desarrollo:</em> el Impacto de la Comunidad LGBT en Colombia</h1>
+    <p class="cover-subtitle">Un análisis del progreso social, la valoración del talento y los desafíos en la construcción de una sociedad más inclusiva e innovadora.</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 1: COSTO DEL PREJUICIO -->
+<div class="section">
+  <div class="section-label">El costo global del prejuicio</div>
+  <h2 class="section-title">Alan Turing: La Pérdida de un Genio</h2>
+  <div class="divider"></div>
+  <div class="turing-block">
+    <div>
+      <p class="turing-text">El matemático británico que descifró el código Enigma durante la Segunda Guerra Mundial fue perseguido por su orientación sexual. Su suicidio en 1954 representa una pérdida incalculable para la humanidad.</p>
+      <p class="turing-text">La computación moderna, la inteligencia artificial y la criptografía podrían haber avanzado décadas más si su talento hubiera sido valorado sin prejuicios.</p>
+      <div class="lesson-box">
+        <strong>Lección fundamental</strong>
+        <p>El prejuicio no solo viola derechos humanos, sino que impide el progreso científico y tecnológico de toda la sociedad.</p>
+      </div>
+    </div>
+    <div>
+      <div class="turing-quote-block">
+        <p class="turing-quote">"El prejuicio impide el progreso científico y tecnológico de toda la sociedad."</p>
+        <div class="turing-attr">Reflexión del documento</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 2: COSTOS EN CARDS -->
+<div class="section section-alt">
+  <div class="section-label">Perspectiva global</div>
+  <h2 class="section-title">El Costo del Prejuicio</h2>
+  <div class="divider"></div>
+  <div class="cost-cards">
+    <div class="cost-card">
+      <span class="cost-icon">🧠</span>
+      <h3>Pérdida de Talento</h3>
+      <p>Investigadores, científicos y profesionales brillantes marginados por su identidad, privando a la sociedad de sus contribuciones.</p>
+    </div>
+    <div class="cost-card">
+      <span class="cost-icon">📈</span>
+      <h3>Retraso en Innovación</h3>
+      <p>Soluciones científicas y tecnológicas que nunca llegaron a desarrollarse, frenando el avance colectivo de la humanidad.</p>
+    </div>
+    <div class="cost-card">
+      <span class="cost-icon">🔗</span>
+      <h3>Impacto Social</h3>
+      <p>Generaciones enteras privadas de modelos a seguir y mentores, perpetuando ciclos de exclusión y desigualdad.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: BRIGITTE BAPTISTE -->
+<div class="section section-dark">
+  <div class="section-label">La ética de la diversidad en la ciencia colombiana</div>
+  <h2 class="section-title">Brigitte Baptiste y la Ecología Queer</h2>
+  <div class="divider"></div>
+  <div class="baptiste-grid">
+    <div class="baptiste-text">
+      <p>Directora del Instituto de Investigación de Recursos Biológicos Alexander von Humboldt, ha transformado la comprensión de la biodiversidad colombiana desde una perspectiva inclusiva.</p>
+      <p>Su enfoque propone que la diversidad sexual en la naturaleza refleja patrones evolutivos universales, cuestionando la noción de "normalidad" biológica y promoviendo una ciencia más abierta y representativa.</p>
+    </div>
+    <div>
+      <ul class="principles-list">
+        <li>
+          <div class="principle-num">01</div>
+          <div class="principle-content">
+            <h4>Diversidad como norma natural</h4>
+            <p>La variación sexual y de género existe en múltiples especies, desafiando concepciones binarias.</p>
+          </div>
+        </li>
+        <li>
+          <div class="principle-num">02</div>
+          <div class="principle-content">
+            <h4>Interseccionalidad en la investigación</h4>
+            <p>Integrar perspectivas de género y sexualidad en estudios ecológicos y de biodiversidad.</p>
+          </div>
+        </li>
+        <li>
+          <div class="principle-num">03</div>
+          <div class="principle-content">
+            <h4>Ciencia inclusiva</h4>
+            <p>Crear espacios donde la diversidad humana enriquezca el conocimiento científico.</p>
+          </div>
+        </li>
+        <li>
+          <div class="principle-num">04</div>
+          <div class="principle-content">
+            <h4>Impacto social</h4>
+            <p>La ciencia debe contribuir a sociedades más justas, reconociendo derechos fundamentales.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 4: LÍNEA DE TIEMPO -->
+<div class="section">
+  <div class="section-label">Gestión pública e institucional</div>
+  <h2 class="section-title">Evolución de Derechos en Colombia</h2>
+  <div class="divider"></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2011</div>
+      <p class="timeline-desc">Constitución de la Unidad Administrativa Especial de Derechos Humanos del Senado, marcando un primer paso en el reconocimiento institucional.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2016</div>
+      <p class="timeline-desc">Creación de la Comisión de Equidad de Género del Congreso de Colombia, fortaleciendo los mecanismos de representación legislativa.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2018</div>
+      <p class="timeline-desc">Proposición de reforma al Código Penal para tipificar la discriminación por orientación sexual como agravante penal.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2020</div>
+      <p class="timeline-desc">Debate sobre unión civil para parejas del mismo sexo en el Congreso, abriendo espacio para el reconocimiento legal de estas uniones.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 5: MAURICIO TORO -->
+<div class="section section-alt">
+  <div class="section-label">Ética legislativa</div>
+  <h2 class="section-title">Mauricio Toro: Contribuciones Clave</h2>
+  <div class="divider"></div>
+  <div class="toro-grid">
+    <div>
+      <ul class="contrib-list">
+        <li>Presentó el proyecto de ley para el reconocimiento de uniones civiles entre personas del mismo sexo (2018).</li>
+        <li>Impulsó reformas al Código Penal para incluir la discriminación por orientación sexual como agravante.</li>
+        <li>Promovió la creación de protocolos de protección para líderes sociales LGBT+.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="impact-box">
+        <h3>Impacto Legislativo</h3>
+        <p>Su trabajo ha sentado precedentes importantes en el reconocimiento de derechos, aunque la implementación plena sigue pendiente. Su enfoque ético prioriza la dignidad humana sobre consideraciones conservadoras.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 6: DESAFÍOS -->
+<div class="section">
+  <div class="section-label">Política actual</div>
+  <h2 class="section-title">Desafíos Persistentes</h2>
+  <div class="divider"></div>
+  <div class="challenges">
+    <div class="challenge-card">
+      <h3>Caso Juan Daniel Oviedo</h3>
+      <p>El caso ilustra las tensiones entre el mérito profesional y la persistencia de prejuicios en el sector público. A pesar de reconocimientos técnicos, la valoración de su gestión ha sido influenciada por su identidad.</p>
+    </div>
+    <div class="challenge-card">
+      <h3>Barreras Estructurales</h3>
+      <p>La falta de políticas públicas explícitas que protejan a funcionarios LGBT+ de discriminación indirecta en evaluaciones de desempeño sigue siendo una asignatura pendiente del Estado colombiano.</p>
+    </div>
+    <div class="challenge-card">
+      <h3>Necesidad de Reformas</h3>
+      <p>Se requieren mecanismos institucionales que aseguren que la orientación sexual no interfiera en la valoración del mérito profesional en ningún ámbito del sector público.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 7: ARTE Y MEMORIA -->
+<div class="section section-dark">
+  <div class="section-label">Arte y ética social</div>
+  <h2 class="section-title">El Arte como Memoria Colectiva</h2>
+  <div class="divider"></div>
+  <div class="artists-grid">
+    <div class="artist-card">
+      <div class="artist-name">León Zuleta</div>
+      <div class="artist-role">Artista Visual</div>
+      <p>Utiliza la instalación y el arte público para visibilizar historias olvidadas de la comunidad LGBT+ colombiana, recuperando memorias sistemáticamente excluidas del relato nacional.</p>
+    </div>
+    <div class="artist-card">
+      <div class="artist-name">Alejandra Borrero</div>
+      <div class="artist-role">Cineasta Documental</div>
+      <p>Explora las vidas de personas trans y sus luchas por reconocimiento, creando archivos audiovisuales que funcionan como memoria colectiva y herramienta de justicia social.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 8: CONCLUSIONES -->
+<div class="section">
+  <div class="section-label">Reflexiones finales</div>
+  <h2 class="section-title">Conclusiones y Perspectivas</h2>
+  <div class="divider"></div>
+  <div class="conclusions-grid">
+    <div class="conclusion-card">
+      <h3>Talento Desperdiciado</h3>
+      <p>El prejuicio contra personas LGBT+ implica una pérdida de talento y capacidad que perjudica el desarrollo nacional en su conjunto.</p>
+    </div>
+    <div class="conclusion-card">
+      <h3>Avances Institucionales</h3>
+      <p>El trabajo de personas como Brigitte Baptiste y Mauricio Toro demuestra que el cambio institucional es posible y necesario.</p>
+    </div>
+    <div class="conclusion-card">
+      <h3>Necesidad de Protección</h3>
+      <p>Las experiencias de funcionarios como Juan Daniel Oviedo revelan que la protección legal debe traducirse en prácticas cotidianas reales.</p>
+    </div>
+    <div class="conclusion-card">
+      <h3>Arte como Memoria</h3>
+      <p>El trabajo de artistas como Zuleta y Borrero preserva historias que el poder institucional ha intentado borrar del relato colectivo.</p>
+    </div>
+  </div>
+  <div class="final-reflection">
+    <p>La construcción de una ética social plena requiere reconocer que la dignidad y el mérito profesional de personas LGBT+ no pueden estar sujetos a la discreción de quienes ejercen el poder. Los avances legislativos y científicos son insuficientes sin cambios profundos en las prácticas institucionales.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer"></div>
+
+</body>
+</html>
